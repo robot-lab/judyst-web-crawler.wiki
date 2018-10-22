@@ -118,7 +118,9 @@
 5. isNeedReturnText — значение, нужно ли вернуть текст документа, по умолчанию = False.
 
 #### Возвращает
-pathToTXT — путь к txt файлу, либо pathToTXT и text - текст файла, если isNeedReturnText=True.
+1. pathToTXT — путь к txt файлу, либо pathToTXT и text - текст файла, если isNeedReturnText=True.
+
+***
 
 ## load_resolution_texts()
 *  Дополнение словаря заголовков решений путем до файла.
