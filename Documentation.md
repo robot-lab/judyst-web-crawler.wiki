@@ -15,14 +15,14 @@
 1. pathToChromeWebDriver - путь к chrome web driver, по умолчанию `PATH_TO_CHROME_WEB_DRIVER = (path.dirname(__file__) + '\\Selenium\\chromedriver.exe')`
 2. pageUri - адрес интернет страницы, по умолчанию `KSRF_PAGE_URI = 'http://www.ksrf.ru/ru/Decision/Pages/default.aspx'`
 #### Возвращает
-Объект driver - настроенный web driver
+Объект driver - настроенный selenium web driver
 
 ## get_open_page_script_template()
 * Настраиваем шаблон скрипта открытия новых страниц
 #### Объявление
 * `get_open_page_script_template(driver, templateKey: str)`
 #### Параметры
-1. driver
+1. driver - настроенный selenium web driver
 2. templateKey , по умолчанию = 'NUMBER'
 #### Возвращает
 template шаблон скрипта открытия новых страниц
