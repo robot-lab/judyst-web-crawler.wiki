@@ -164,7 +164,7 @@
 4. isNeedSaveFile — значение, нужно ли сохранять файл, по умолчанию = False.
 
 #### Возвращает
-text — текст из файла, либо None, если тип данных не поддерживается.
+1. text — текст из файла, либо None, если тип данных не поддерживается.
 
 ### get_all_data()
 *  Получение словаря из данных с заданным типом.
@@ -220,7 +220,7 @@ text — текст из файла, либо None, если тип данных
 2. dataType — тип данных, поддерживается только `DataType.DOCUMENT_HEADER, DataType.DOCUMENT_TEXT`.
 
 #### Возвращает
-headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(id,DataType.DOCUMENT_TEXT)for id in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
+1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(id,DataType.DOCUMENT_TEXT)for id in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
 
 ### def put_data()
 *  Сохранение данных в локальный файл.
