@@ -172,7 +172,7 @@ headers - JSON заголовков файлов, если `dataType = DataType.
 3. data - данные, которые сохраняем
 4. dataType - тип данных, поддерживается только `DataType.DOCUMENT_HEADER, DataType.DOCUMENT_TEXT`
 
-## def put_data_collection()
+## put_data_collection()
 *  Прохождение по dataDict и вызов put_data для каждого элемента словаря
 #### Объявление
 * `def put_data_collection(self, dataDict, dataType: DataType)`
