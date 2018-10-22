@@ -131,7 +131,7 @@ headers - JSON заголовков файлов, если `dataType = DataType.
 
 #class LocalFileStorageSource
 
-## def prepare(self):
+## def prepare():
 * Попытка подготовить источник данных для работы
 #### Объявление
 * `def prepare(self)`
