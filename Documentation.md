@@ -73,47 +73,47 @@
 
 ***
 
-## get_resolution_headers()
+## get_decision_headers()
 *  Получение заголовков решений.
 
 #### Объявление
-* `def get_resolution_headers(countOfPage=1, sourcePrefix='КСРФ')`
+* `def get_decision_headers(pagesNumber: Int, sourcePrefix='КСРФ')`
 
 #### Параметры
-1. countOfPage — количество страниц, начиная со второй, по умолчанию = 1;
-2. sourcePrefix — **НЕ ЗАПОЛНЕНО!**, по умолчанию = 'КСРФ'.
+1. pagesNumber — количество страниц, начиная со второй, по умолчанию = None;
+2. sourcePrefix — префикс конкретного ресурса, по умолчанию = 'КСРФ'.
 
 #### Возвращает
 1. courtSiteContent — словарь заголовков решений.
 
 ***
 
-## get_decision_filename_by_uid()
+## get_possible_text_location()
 * Настраивание места расположения файлов по их uid.
 
 #### Объявление
-* `def get_decision_filename_by_uid(uid: str, foldername: str, ext: str)`
+* `def get_possible_text_location(docID: str, foldername: str, ext: str)`
 
 #### Параметры
-1. uid — номер документа;
+1. docID — номер документа;
 2. foldername — папка, где лежат документы;
 3. ext — расширение файла, по умолчанию = 'txt'.
 
 #### Возвращает
-1. `os.path.join(foldername, uid.replace('/', '_') + '.' + ext)`.
+1. `os.path.join(foldername, docID.replace('/', '_') + '.' + ext)`.
 
 ***
 
-## load_resolution_text()
+## download_decision_text()
 *  Преобразование PDF файлов документов в TXT документы.
 
 #### Объявление
-* `def load_resolution_text(url: str, id: str, folderName: str, isNeedSaveTxtFile: Bool,
+* `def download_decision_text(url: str, docID: str, folderName: str, isNeedSaveTxtFile: Bool,
                          isNeedReturnText: Bool)`
 
 #### Параметры
 1. url — адрес страницы;
-2. id — номер документа;
+2. docID — номер документа;
 3. folderName — имя папки, где хранятся файлы;
 4. isNeedSaveTxtFile — значение, нужно ли сохранять txt файл, по умолчанию = True;
 5. isNeedReturnText — значение, нужно ли вернуть текст документа, по умолчанию = False.
@@ -123,21 +123,34 @@
 
 ***
 
-## load_resolution_texts()
+## download_decision_texts()
 *  Дополнение словаря заголовков решений путем до файла.
 
 #### Объявление
-* `def load_resolution_texts(courtSiteContent, folderName: str)`
+* `def download_decision_texts(courtSiteContent, folderName: str)`
 
 #### Параметры
 1. courtSiteContent — словарь заголовков решений;
-2. folderName — папка, куда сохраняются файлы.
+2. folderName — папка, куда сохраняются файлы, по умолчанию = `Decision files`
 
 #### Возвращает
 1. courtSiteContent — дополненный словарь заголовков решений.
 
 ***
 
+## get_pages_number()
+*  Получение текста с конкретн
+
+#### Объявление
+* `def get_pages_number(page: xml.html, elemOnPage: int)`
+
+#### Параметры
+1. page - объект xml.html с текстом;
+2. elemOnPage - количество элементов на странице.
+#### Возвращает
+`math.ceil(countOfElem / elemOnPage)` - количество страниц
+
+***
 ## class KSRFWebSource(DataSource)
 * Необходим для Парсинга сайта KSRF
 
