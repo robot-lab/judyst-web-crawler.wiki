@@ -52,7 +52,7 @@ text — текст из файла, либо None, если тип данных
 
 #### Возвращает
 
-1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(dataId, DataType.DOCUMENT_TEXT) for dataId in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
+1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{dataId: self.get_data(dataId, DataType.DOCUMENT_TEXT) for dataId in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
 
 ### prepare
 
