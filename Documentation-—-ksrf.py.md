@@ -308,7 +308,7 @@
 
 1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(id,DataType.DOCUMENT_TEXT)for id in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
 
-### def put_data
+### put_data
 
 * Сохранение данных в локальный файл.
 
