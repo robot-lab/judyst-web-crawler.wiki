@@ -1,6 +1,6 @@
 # ksrf.py
 
-## ping()
+## ping
 
 * Проверка работоспособности сайта при запуске web crawler.
 
@@ -18,7 +18,7 @@
 
 ***
 
-## get_web_driver()
+## get_web_driver
 
 * Настраиваем selenium web driver.
 
@@ -37,7 +37,7 @@
 
 ***
 
-## get_open_page_script_template()
+## get_open_page_script_template
 
 * Настраиваем шаблон скрипта открытия новых страниц.
 
@@ -56,7 +56,7 @@
 
 ***
 
-## get_open_page_script()
+## get_open_page_script
 
 * Добавляем в скрипт конкретную страницу, которую надо открыть.
 
@@ -75,7 +75,7 @@
 
 ***
 
-## get_page_html_by_num()
+## get_page_html_by_num
 
 * Получение html-кода страницы.
 
@@ -95,7 +95,7 @@
 
 ***
 
-## get_decision_headers()
+## get_decision_headers
 
 *  Получение заголовков решений.
 
@@ -114,7 +114,7 @@
 
 ***
 
-## get_possible_text_location()
+## get_possible_text_location
 
 * Настраивание места расположения файлов по их uid.
 
@@ -134,7 +134,7 @@
 
 ***
 
-## download_decision_text()
+## download_decision_text
 
 * Преобразование PDF файлов документов в TXT документы.
 
@@ -157,7 +157,7 @@
 
 ***
 
-## download_decision_texts()
+## download_decision_texts
 
 * Дополнение словаря заголовков решений путем до файла.
 
@@ -176,7 +176,7 @@
 
 ***
 
-## get_pages_number()
+## get_pages_number
 
 * Получение количества страниц.
 
@@ -197,9 +197,9 @@
 
 ## class KSRFWebSource(DataSource)
 
-* Необходим для Парсинга сайта KSRF
+* Необходим для парсинга сайта KSRF
 
-### prepare()
+### prepare
 
 * Попытка подготовить источник данных для работы.
 
@@ -215,7 +215,7 @@
 
 1. False, если подготовка не удалась, True, если все в порядке.
 
-### get_data()
+### get_data
 
 * Получение данных по данному id документа и типу данных.
 
@@ -234,7 +234,7 @@
 
 1. text — текст из файла, либо None, если тип данных не поддерживается.
 
-### get_all_data()
+### get_all_data
 
 * Получение словаря из данных с заданным типом.
 
@@ -249,7 +249,7 @@
 
 #### Возвращает
 
-1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(id,DataType.DOCUMENT_TEXT)for id in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
+1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(id, DataType.DOCUMENT_TEXT) for id in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
 
 ***
 
@@ -257,7 +257,7 @@
 
 * Необходим для локального сохранения файлов
 
-### prepare()
+### prepare
 
 * Попытка подготовить источник данных для работы.
 
@@ -273,7 +273,7 @@
 
 1. False, если подготовка не удалась, True, если все в порядке.
 
-### get_data()
+### get_data
 
 * Получение данных по данному id документа и типу данных.
 
@@ -291,7 +291,7 @@
 
 1. text — текст из файла, либо None, если тип данных не поддерживается.
 
-### get_all_data()
+### get_all_data
 
 *  Получение словаря из данных с заданным типом.
 
@@ -308,7 +308,7 @@
 
 1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(id,DataType.DOCUMENT_TEXT)for id in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
 
-### def put_data()
+### def put_data
 
 * Сохранение данных в локальный файл.
 
@@ -323,7 +323,7 @@
 3. data — данные, которые сохраняем;
 4. dataType — тип данных, поддерживается только `DataType.DOCUMENT_HEADER, DataType.DOCUMENT_TEXT`.
 
-### put_data_collection()
+### put_data_collection
 
 *  Прохождение по dataDict и вызов put_data для каждого элемента словаря.
 
