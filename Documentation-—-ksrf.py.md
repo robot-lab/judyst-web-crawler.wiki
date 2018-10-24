@@ -101,7 +101,7 @@
 
 #### Объявление
 
-* `def get_decision_headers(pagesNumber: Int, sourcePrefix='КСРФ')`
+* `def get_decision_headers(pagesNumber: Int, sourcePrefix: str)`
 
 #### Параметры
 
@@ -314,7 +314,7 @@
 
 #### Объявление
 
-* `def put_data(self, id,  data, dataType: DataType)`
+* `def put_data(self, id: str,  data: str, dataType: DataType)`
 
 #### Параметры
 
