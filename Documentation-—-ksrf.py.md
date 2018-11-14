@@ -134,13 +134,31 @@
 
 ***
 
-## download_decision_text
+## del_NP_and_pageNums
+
+* Удаляем номера страниц и лишний текст.
+
+#### Объявление
+
+* `def del_NP_and_pageNums(textForProccessing: str)`
+
+#### Параметры
+
+1. textForProccessing — текст, который необходимо отфильтровать.
+
+#### Возвращает
+
+1. Текст без номеров страниц.
+
+***
+
+## download_text
 
 * Преобразование PDF файлов документов в TXT документы.
 
 #### Объявление
 
-* `def download_decision_text(url: str, docID: str, folderName: str, isNeedSaveTxtFile: bool,
+* `def download_text(url: str, docID: str, folderName: str, isNeedSaveTxtFile: bool,
                          isNeedReturnText: bool)`
 
 #### Параметры
@@ -157,18 +175,19 @@
 
 ***
 
-## download_decision_texts
+## download_all_texts
 
 * Дополнение словаря заголовков решений путем до файла.
 
 #### Объявление
 
-* `def download_decision_texts(courtSiteContent, folderName: str)`
+* `def download_all_texts(courtSiteContent, folderName: str, needSaveTxtFile: Bool)`
 
 #### Параметры
 
 1. courtSiteContent — словарь заголовков решений;
-2. folderName — папка, куда сохраняются файлы, по умолчанию = `Decision files`
+2. folderName — папка, куда сохраняются файлы, по умолчанию = `Decision files`;
+3. needSaveTxtFile — нужно ли сохранять txt файл, по умолчанию = True.
 
 #### Возвращает
 
@@ -187,7 +206,7 @@
 #### Параметры
 
 1. page - объект xml.html с текстом;
-2. elemOnPage - количество элементов на странице.
+2. elemOnPage - количество элементов на странице, по умолчанию = 20.
 
 #### Возвращает
 
@@ -198,6 +217,19 @@
 ## class KSRFWebSource(DataSource)
 
 * Необходим для парсинга сайта KSRF
+
+### set_database
+
+* Устанавливаем данную базу данных как источник данных.
+
+#### Объявление
+
+* `def set_database(self, database)`
+
+#### Параметры
+
+1. self — представление класса;
+2. database — база данных.
 
 ### prepare
 
@@ -221,14 +253,13 @@
 
 #### Объявление
 
-* `def get_data(self, dataId: str, dataType: DataType, isNeedSaveFile: bool)`
+* `def get_data(self, dataId: str, dataType: DataType)`
 
 #### Параметры
 
 1. self — представление класса;
 2. dataId — id документа;
 3. dataType — тип данных, поддерживается только `DataType.DOCUMENT_TEXT`;
-4. isNeedSaveFile — значение, нужно ли сохранять файл, по умолчанию = False.
 
 #### Возвращает
 
@@ -240,13 +271,13 @@
 
 #### Объявление
 
-* `def get_all_data(self, dataType: DataType)`
+* `def get_all_data(self, dataType: DataType, needReload: Bool)`
 
 #### Параметры
 
 1. self — представление класса;
 2. dataType — тип данных, поддерживается только `DataType.DOCUMENT_HEADER, DataType.DOCUMENT_TEXT`.
-
+3. needReload —  нужно ли перезагрузить данные.
 #### Возвращает
 
 1. headers — JSON заголовков файлов, если `dataType = DataType.DOCUMENT_HEADER`, либо словарь `{id: self.get_data(id, DataType.DOCUMENT_TEXT) for id in self._decition_urls}`, если `dataType == DataType.DOCUMENT_TEXT`.
