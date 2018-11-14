@@ -97,3 +97,31 @@ text — текст из файла, либо None, если тип данных
 ### init
 
 * Попытка инициализировать все существующие источники данных и выбрать `available_source` источники, которые подготовлены к работе.
+
+### _prepare_source
+
+* Подготавливаем источник данных.
+
+#### Объявление
+
+* `def _prepare_source(self, dataSource: str, databaseSource: str)`
+
+#### Параметры
+
+1. self — представление класса.
+2. dataSource — источник данных.
+3. databaseSource — источник базы данных.
+
+### prepare_sources
+
+* Подготавливаем источник данных.
+
+#### Объявление
+
+* `def prepare_sources(self, sourcesNameList: dict, databaseSource: str)`
+
+#### Параметры
+
+1. self — представление класса.
+2. sourcesNameList — словарь с именами источников данных, по умолчанию `None`.
+3. databaseSource — источник базы данных, по умолчанию `None`.
