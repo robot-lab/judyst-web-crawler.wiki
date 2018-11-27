@@ -4,7 +4,7 @@
 
 #### Объявление
 
-* `def _get_cookie(response: <class http.client.HTTPResponse> urllib.request.urlopen(urllib.request.Request(url, headers=reqHeaders)))`
+* `def _get_cookie(response: (response from: urllib.request.urlopen(url,[data],[timeout])))`
 
 #### Параметры
 
@@ -20,7 +20,7 @@
 
 #### Объявление
 
-* `def _get_page(url: str, reqHeaders: dict[str,str], prevResponse: urllib.request.urlopen(req), referer: str, raw: bool)`
+* `def _get_page(url: str, reqHeaders: dict[str,str], prevResponse: (response from: urllib.request.urlopen(url,[data],[timeout])), referer: str, raw: bool)`
 
 #### Параметры
 
@@ -54,7 +54,7 @@
 
 ## class _BaseCode
 
-* Класс, описывающий .
+* Класс, описывающий работу с данными некоторого кодекса.
 
 ## get_document_redactions
 
@@ -96,8 +96,8 @@
 5. absolute_path — ;
 6. interredaction_id — ;
 7. title — ;
-8. release_date — ;
-9. effective_date — ;
+8. release_date — дата выхода;
+9. effective_date — дата вступления в силу;
 10. attached — ;
 11. dstLabel — ;
 12. parLabelInSavedHtm — ;
@@ -149,7 +149,7 @@
 2. treeItem — ;
 3. hKey — ;
 4. CUR_RD_KEY — ;
-5. rekeyedAttachedTitles — ;
+5. rekeyedAttachedTitles — переименованные прикрепленные заголовки;
 6. splittedHtm — разделенный html.
 
 #### Возвращает
