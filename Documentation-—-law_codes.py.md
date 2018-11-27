@@ -90,20 +90,20 @@
 #### Параметры
 
 1. cls — представление класса;
-2. CUR_RD_KEY — ;
+2. CUR_RD_KEY — ключ текущей редакции;
 3. supertype — супертип;
 4. doc_type — тип документа;
-5. absolute_path — ;
-6. interredaction_id — ;
-7. title — ;
+5. absolute_path — абсолютный путь к файлу заголовка;
+6. interredaction_id — id данной редакции;
+7. title — заголовок постановления;
 8. release_date — дата выхода;
 9. effective_date — дата вступления в силу;
-10. attached — ;
+10. attached — список приложений;
 11. dstLabel — ;
 12. parLabelInSavedHtm — ;
 13. rdNote — , по умолчанию None;
 14. consNote — , по умолчанию None;
-15. text — , по умолчанию None.
+15. text — текст постановления с заголовком `header`, по умолчанию None.
 
 #### Возвращает
 
@@ -124,12 +124,12 @@
 1. cls — представление класса;
 2. hKey — ;
 3. SUBH_SIGN — ;
-4. absolute_path — ;
-5. interredaction_id — ;
-6. title — ;
+4. absolute_path — абсолютный путь к файлу подзаголовка;
+5. interredaction_id — id данной редакции;
+6. title — заголовок постановления;
 7. rdNote — ;
 8. consNote — ;
-9. text — , по умолчанию = None.
+9. text — текст постановления с подзаголовком `header`, по умолчанию None.
 
 #### Возвращает
 
@@ -148,7 +148,7 @@
 1. cls — представление класса;
 2. treeItem — ;
 3. hKey — ;
-4. CUR_RD_KEY — ;
+4. CUR_RD_KEY — ключ текущей редакции;
 5. rekeyedAttachedTitles — переименованные прикрепленные заголовки;
 6. splittedHtm — разделенный html.
 
@@ -250,7 +250,7 @@
 
 1. cls — представление класса;
 2. articleLines — словарь со статьями;
-3. CUR_RD_KEY — .
+3. CUR_RD_KEY — ключ текущей редакции.
 
 #### Возвращает
 
