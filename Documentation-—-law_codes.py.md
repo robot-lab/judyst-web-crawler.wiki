@@ -20,7 +20,7 @@
 
 #### Объявление
 
-* `def _get_page(url: str, reqHeaders: dict['User-Agent','Host','Accept-Charset','Accept'], prevResponse: url lib.request.urlopen(req), referer: str, raw: bool)`
+* `def _get_page(url: str, reqHeaders: dict[str,str], prevResponse: urllib.request.urlopen(req), referer: str, raw: bool)`
 
 #### Параметры
 
@@ -62,7 +62,7 @@
 
 #### Объявление
 
-* `def get_document_redactions(cls, url: str, reqHeaders: dict['User-Agent','Host','Accept-Charset','Accept'], prevResponse: url lib.request.urlopen(req), referer: str)`
+* `def get_document_redactions(cls, url: str, reqHeaders: dict[str,str], prevResponse: url lib.request.urlopen(req), referer: str)`
 
 #### Параметры
 
@@ -82,16 +82,16 @@
 
 #### Объявление
 
-* `def create_header(cls, CUR_RD_KEY: , supertype: str, doc_type, absolute_path: str,
-                      interredaction_id: , title: str, release_date: , effective_date: ,
-                      attached: , dstLabel: , parLabelInSavedHtm: , rdNote: ,
-                      consNote: , text: str)`
+* `def create_header(cls, CUR_RD_KEY: str, supertype: str, doc_type, absolute_path: str,
+                      interredaction_id: str, title: str, release_date: str, effective_date: str,
+                      attached: list[str], dstLabel: str, parLabelInSavedHtm: str, rdNote: str,
+                      consNote: str, text: str)`
 
 #### Параметры
 
 1. cls — представление класса;
 2. CUR_RD_KEY — ;
-3. supertype — str;
+3. supertype — супертип;
 4. doc_type — тип документа;
 5. absolute_path — ;
 6. interredaction_id — ;
@@ -115,9 +115,9 @@
 
 #### Объявление
 
-* `def create_subheader(cls, hKey: , SUBH_SIGN: , absolute_path: ,
-                         interredaction_id: , title: , rdNote: ,
-                         consNote: , text: str)`
+* `def create_subheader(cls, hKey: str, SUBH_SIGN: str, absolute_path: str,
+                         interredaction_id: str, title: str, rdNote: str,
+                         consNote: str, text: str)`
 
 #### Параметры
 
@@ -141,9 +141,7 @@
 
 #### Объявление
 
-* `def get_subhdrs_frm_tree_and_return_lines_for_articles(
-            cls, treeItem: , hKey: , CUR_RD_KEY: , rekeyedAttachedTitles: ,
-            splittedHtm: )`
+* `def get_subhdrs_frm_tree_and_return_lines_for_articles(cls, treeItem: dict[str,str], hKey: str, CUR_RD_KEY: str, rekeyedAttachedTitles: dict[str,dict[str,str]], splittedHtm: dict[str, dict[str,str]])`
 
 #### Параметры
 
@@ -182,7 +180,7 @@
 
 #### Объявление
 
-* `def get_paras_and_titles_from_saved_htm(cls, savedHtm: )`
+* `def get_paras_and_titles_from_saved_htm(cls, savedHtm: str)`
 
 #### Параметры
 
@@ -199,7 +197,7 @@
 
 #### Объявление
 
-* `def split_saved_htm(cls, savedHtm: )`
+* `def split_saved_htm(cls, savedHtm: str)`
 
 #### Параметры
 
@@ -233,7 +231,7 @@
 
 #### Объявление
 
-* `def clear_splitted_htm_and_get_plus_add_cons_notes(cls, splittedHtm: )`
+* `def clear_splitted_htm_and_get_plus_add_cons_notes(cls, splittedHtm: dict[str, dict[str,str]])`
 
 #### Параметры
 
@@ -246,7 +244,7 @@
 
 #### Объявление
 
-* `def build_article_subheaders_treeItem(cls, articleLines: dict[str, ], CUR_RD_KEY: )`
+* `def build_article_subheaders_treeItem(cls, articleLines: dict[str, list[str]], CUR_RD_KEY: str)`
 
 #### Параметры
 
