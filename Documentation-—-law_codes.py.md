@@ -56,6 +56,26 @@
 
 * Класс, описывающий .
 
+## get_document_redactions
+
+* Получение редакций документов.
+
+#### Объявление
+
+* `def get_document_redactions(cls, url: str, reqHeaders: dict['User-Agent','Host','Accept-Charset','Accept'], prevResponse: url lib.request.urlopen(req), referer: str)`
+
+#### Параметры
+
+1. cls — представление класса;
+2. url — url страницы, которую надо получить;
+3. reqHeaders — словарь с заголовками POST-запроса;
+4. prevResponse — это второй элемент кортежа результата, возвращаемого самой _get_page, по умолчанию = None;
+5. referer — строка с URL страницы, с которой якобы будет сделан переход, по умолчанию = None;
+
+#### Возвращает
+
+1. `jsonRedactions['editions']['list'], response` — list и объект класса <class http.client.HTTPResponse>
+
 ***
 
 ## class _Ukrf(_BaseCode)
