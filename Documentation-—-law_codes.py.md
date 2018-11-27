@@ -76,6 +76,207 @@
 
 1. `jsonRedactions['editions']['list'], response` — list и объект класса <class http.client.HTTPResponse>
 
+## create_header
+
+* Создание заголовка документа.
+
+#### Объявление
+
+* `def create_header(cls, CUR_RD_KEY, supertype, doc_type, absolute_path,
+                      interredaction_id: , title: , release_date: , effective_date: ,
+                      attached: , dstLabel: , parLabelInSavedHtm: , rdNote: ,
+                      consNote: , text: str)`
+
+#### Параметры
+
+1. cls — представление класса;
+2. CUR_RD_KEY — ;
+3. supertype — ;
+4. doc_type — ;
+5. absolute_path — ;
+6. interredaction_id — ;
+7. title — ;
+8. release_date — ;
+9. effective_date — ;
+10. attached — ;
+11. dstLabel — ;
+12. parLabelInSavedHtm — ;
+13. rdNote — , по умолчанию None;
+14. consNote — , по умолчанию None;
+15. text — , по умолчанию None.
+
+#### Возвращает
+
+1. header — словарь с заголовком документа.
+
+## create_subheader
+
+* Создаем подзаголовок документа.
+
+#### Объявление
+
+* `def create_subheader(cls, hKey: , SUBH_SIGN: , absolute_path: ,
+                         interredaction_id: , title: , rdNote: ,
+                         consNote: , text: str)`
+
+#### Параметры
+
+1. cls — представление класса;
+2. hKey — ;
+3. SUBH_SIGN — ;
+4. absolute_path — ;
+5. interredaction_id — ;
+6. title — ;
+7. rdNote — ;
+8. consNote — ;
+9. text — , по умолчанию = None.
+
+#### Возвращает
+
+1. header — словарь с подзаголовком документа.
+
+## get_subhdrs_frm_tree_and_return_lines_for_articles
+
+* Получаем подзаголовки из дерева и возвращаем линии для статей.
+
+#### Объявление
+
+* `def get_subhdrs_frm_tree_and_return_lines_for_articles(
+            cls, treeItem: , hKey: , CUR_RD_KEY: , rekeyedAttachedTitles: ,
+            splittedHtm: )`
+
+#### Параметры
+
+1. cls — представление класса;
+2. treeItem — ;
+3. hKey — ;
+4. CUR_RD_KEY — ;
+5. rekeyedAttachedTitles — ;
+6. splittedHtm — .
+
+#### Возвращает
+
+1. dict[str,int] — словарь с uid — ключами и номерами строк — значениями.
+
+## get_par_html
+
+* 
+
+#### Объявление
+
+* `def get_par_html(cls, allHtml: str, par: int)`
+
+#### Параметры
+
+1. cls — представление класса;
+2. allHtml — ;
+3. par — .
+
+#### Возвращает
+
+1. `lxml.html.document_fromstring(parHtml[0])`
+
+## get_paras_and_titles_from_saved_htm
+
+* 
+
+#### Объявление
+
+* `def get_paras_and_titles_from_saved_htm(cls, savedHtm: )`
+
+#### Параметры
+
+1. cls — представление класса;
+2. savedHtm — .
+
+#### Возвращает
+
+1.
+
+## split_saved_htm
+
+* 
+
+#### Объявление
+
+* `def split_saved_htm(cls, savedHtm: )`
+
+#### Параметры
+
+1. cls — представление класса;
+2. savedHtm — .
+
+#### Возвращает
+
+1. 
+
+## get_cons_note_from_str
+
+* 
+
+#### Объявление
+
+* `def get_cons_note_from_str(cls, string: str)`
+
+#### Параметры
+
+1. cls — представление класса;
+2. string — .
+
+#### Возвращает
+
+1. `'\n'.join(xl)`, где xl — list.
+
+## clear_splitted_htm_and_get_plus_add_cons_notes
+
+* 
+
+#### Объявление
+
+* `def clear_splitted_htm_and_get_plus_add_cons_notes(cls, splittedHtm: )`
+
+#### Параметры
+
+1. cls — представление класса;
+2. splittedHtm — .
+
+## build_article_subheaders_treeItem
+
+* 
+
+#### Объявление
+
+* `def build_article_subheaders_treeItem(cls, articleLines: , CUR_RD_KEY: )`
+
+#### Параметры
+
+1. cls — представление класса;
+2. articleLines — ;
+3. CUR_RD_KEY — .
+
+#### Возвращает
+
+1. None.
+
+## get_code_content
+
+* 
+
+#### Объявление
+
+* `def get_code_content(cls, pathToResultJsonLinesFile: str,
+            pathToFileForKeysThathWereDownloadedYet: str)`
+
+#### Параметры
+
+1. cls — представление класса;
+2. pathToResultJsonLinesFile — путь к файлу с JSON строками из результата;
+3. pathToFileForKeysThathWereDownloadedYet — путь к файлу для ключей, который мы только что скачали.
+
+#### Возвращает
+
+1. None
+
 ***
 
 ## class _Ukrf(_BaseCode)
