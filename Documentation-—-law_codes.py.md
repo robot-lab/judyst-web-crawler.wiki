@@ -32,7 +32,7 @@
 
 #### Возвращает
 
-1. `tuple(url lib.request.urlopen(urllib.request.Request(url, headers=reqHeaders)).read(), url lib.request.urlopen(req))` — данные со страницы.
+1. `tuple(response.read() , response())``где response это (response from: urllib.request.urlopen(url,[data],[timeout]))` — данные со страницы.
 
 ## _decode_json_from_str
 
@@ -147,7 +147,6 @@
 
 1. cls — представление класса;
 2. treeItem — дерево, которое содержит структуру кодекса до статей включительно, берется с сайта КонсультантПлюс;
-
 3. hKey — ключ надположения (части статьи — ключ статьи, для статьи — главы т.д.);
 4. CUR_RD_KEY — ключ текущей редакции;
 5. rekeyedAttachedTitles — переименованные прикрепленные заголовки;
