@@ -82,8 +82,8 @@
 
 #### Объявление
 
-* `def create_header(cls, CUR_RD_KEY, supertype, doc_type, absolute_path,
-                      interredaction_id: , title: , release_date: , effective_date: ,
+* `def create_header(cls, CUR_RD_KEY: , supertype: str, doc_type, absolute_path: str,
+                      interredaction_id: , title: str, release_date: , effective_date: ,
                       attached: , dstLabel: , parLabelInSavedHtm: , rdNote: ,
                       consNote: , text: str)`
 
@@ -91,8 +91,8 @@
 
 1. cls — представление класса;
 2. CUR_RD_KEY — ;
-3. supertype — ;
-4. doc_type — ;
+3. supertype — str;
+4. doc_type — тип документа;
 5. absolute_path — ;
 6. interredaction_id — ;
 7. title — ;
@@ -246,12 +246,12 @@
 
 #### Объявление
 
-* `def build_article_subheaders_treeItem(cls, articleLines: , CUR_RD_KEY: )`
+* `def build_article_subheaders_treeItem(cls, articleLines: dict[str, ], CUR_RD_KEY: )`
 
 #### Параметры
 
 1. cls — представление класса;
-2. articleLines — ;
+2. articleLines — словарь со статьями;
 3. CUR_RD_KEY — .
 
 #### Возвращает
@@ -260,7 +260,7 @@
 
 ## get_code_content
 
-* 
+* Получение данных из содержимого JSON файла.
 
 #### Объявление
 
