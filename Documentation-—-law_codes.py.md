@@ -4,7 +4,7 @@
 
 #### Объявление
 
-* `def _get_cookie(response: )`
+* `def _get_cookie(response: <class http.client.HTTPResponse> urllib.request.urlopen(urllib.request.Request(url, headers=reqHeaders)))`
 
 #### Параметры
 
@@ -20,19 +20,19 @@
 
 #### Объявление
 
-* `def _get_page(url: str, reqHeaders: , prevResponse: , referer: , raw: bool)`
+* `def _get_page(url: str, reqHeaders: dict['User-Agent','Host','Accept-Charset','Accept'], prevResponse: url lib.request.urlopen(req), referer: str, raw: bool)`
 
 #### Параметры
 
 1. url — url страницы, которую надо получить;
-2. reqHeaders — ;
-3. prevResponse — , по умолчанию = None;
-4. referer — , по умолчанию = None;
-5. raw — , по умолчанию = false.
+2. reqHeaders — словарь с заголовками POST-запроса;
+3. prevResponse — это второй элемент кортежа результата, возвращаемого самой _get_page, по умолчанию = None;
+4. referer — строка с URL страницы, с которой якобы будет сделан переход, по умолчанию = None;
+5. raw — обработанные ли данные, по умолчанию = false.
 
 #### Возвращает
 
-1. `tuple(response.read(), response)` данные со страницы.
+1. `tuple(url lib.request.urlopen(urllib.request.Request(url, headers=reqHeaders)).read(), url lib.request.urlopen(req))` — данные со страницы.
 
 ## _decode_json_from_str
 
@@ -48,7 +48,7 @@
 
 #### Возвращает
 
-1. Распарсенные данные из JSON'а.
+1. list or dict сколь угодной вложенности распарсенных данных из JSON'а.
 
 ***
 
