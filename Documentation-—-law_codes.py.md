@@ -95,7 +95,7 @@
 
 #### Параметры
 
-1. codes — по умолчанию = `_ALL_CODES=frozenset(_codesParsers.keys())`;
+1. codes — сет с префиксами наших кодексов, по умолчанию = `_ALL_CODES=frozenset(_codesParsers.keys())`;
 2. pathToResultJsonLinesFile — путь к файлу с JSON строками из результата, по умолчанию = `codeHeaders.jsonlines`;
 3. pathToFileForKeysThathWereDownloadedYet — путь к файлу для ключей, который мы только что скачали, по умолчанию = `processedYet.keys`.
 
