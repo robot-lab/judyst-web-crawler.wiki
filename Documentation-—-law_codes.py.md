@@ -45,7 +45,7 @@
 
 #### Объявление
 
-* `_decode_json_from_str(content: str)`
+* `def _decode_json_from_str(content: str)`
 
 #### Параметры
 
